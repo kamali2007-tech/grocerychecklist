@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - Grocery App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="database-api.js"></script>
+    <style>
+        :root {
+            --primary-green: #10B981;
+            --primary-green-light: #D1FAE5;
+            --text-dark: #1F2937;
+            --text-light: #6B7280;
+            --background-light: #F9FAFB;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 1rem;
+        }
+        
+        .signin-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            width: 100%;
+            max-width: 400px;
+            min-height: 500px;
+        }
+        
+        .signin-header {
+            background: var(--primary-green);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .signin-header h1 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .signin-header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .signin-form {
+            padding: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #E5E7EB;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            background: #F9FAFB;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+        
+        .form-input.error {
+            border-color: #EF4444;
+            background: #FEF2F2;
+        }
+        
+        .input-group {
+            position: relative;
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            z-index: 1;
+        }
+        
+        .input-group .form-input {
+            padding-left: 3rem;
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            padding: 0.25rem;
+            border-radius: 4px;
+            transition: color 0.2s ease;
+        }
+        
+        .password-toggle:hover {
+            color: var(--text-dark);
+        }
+        
+        .signin-button {
+            width: 100%;
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        
+        .signin-button:hover {
+            background: #059669;
+        }
+        
+        .signin-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        
+        .signup-link {
+            text-align: center;
+            margin-top: 2rem;
+            color: var(--text-light);
+            font-size: 0.875rem;
+        }
+        
+        .signup-link a {
+            color: var(--primary-green);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .signup-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .error-message {
+            background: #FEF2F2;
+            color: #DC2626;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+            display: none;
+        }
+        
+        .success-message {
+            background: #F0FDF4;
+            color: #16A34A;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+            display: none;
+        }
+        
+        
+        /* Mobile optimizations */
+        @media (max-width: 480px) {
+            .signin-container {
+                margin: 0.5rem;
+                border-radius: 16px;
+            }
+            
+            .signin-header {
+                padding: 2rem 1.5rem 1.5rem;
+            }
+            
+            .signin-form {
+                padding: 1.5rem;
+            }
+            
+            .signin-header h1 {
+                font-size: 1.75rem;
+            }
+        }
+        
+        /* Dark mode support */
+        @media (prefers-color-scheme: dark) {
+            .signin-container {
+                background: #1F2937;
+                color: #F9FAFB;
+            }
+            
+            .form-input {
+                background: #374151;
+                border-color: #4B5563;
+                color: #F9FAFB;
+            }
+            
+            .form-input:focus {
+                background: #4B5563;
+            }
+            
+            .form-label {
+                color: #F9FAFB;
+            }
+            
+            .social-button {
+                background: #374151;
+                border-color: #4B5563;
+                color: #F9FAFB;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="signin-container">
+        <div class="signin-header">
+            <h1>Welcome Back</h1>
+            <p>Sign in to your Grocery App account</p>
+        </div>
+        
+        <div class="signin-form">
+            <div id="error-message" class="error-message"></div>
+            <div id="success-message" class="success-message"></div>
+            
+            <!-- Demo credentials info -->
+            <div style="background: #F0F9FF; border: 1px solid #0EA5E9; border-radius: 8px; padding: 1rem; margin-bottom: 1.5rem; font-size: 0.875rem;">
+                <p style="margin: 0 0 0.5rem 0; font-weight: 500; color: #0369A1;">Demo Credentials:</p>
+                <p style="margin: 0 0 0.5rem 0; color: #0369A1;">Email: <strong>demo@groceryapp.com</strong></p>
+                <p style="margin: 0 0 0.5rem 0; color: #0369A1;">Password: <strong>demo123</strong></p>
+                <button type="button" onclick="fillDemoCredentials()" style="background: #0EA5E9; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.8rem; cursor: pointer; margin-top: 0.5rem;">Fill Demo Credentials</button>
+            </div>
+            
+            <form id="signin-form">
+                <div class="form-group">
+                    <label for="email" class="form-label">Email Address</label>
+                    <div class="input-group">
+                        <i data-lucide="mail" class="input-icon w-5 h-5"></i>
+                        <input type="email" id="email" name="email" class="form-input" placeholder="Enter your email" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password" class="form-label">Password</label>
+                    <div class="input-group">
+                        <i data-lucide="lock" class="input-icon w-5 h-5"></i>
+                        <input type="password" id="password" name="password" class="form-input" placeholder="Enter your password" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="signin-button" id="signin-button">
+                    Sign In
+                </button>
+            </form>
+            
+            <div class="signup-link">
+                Don't have an account? <a href="#" onclick="showSignUp()">Sign up here</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Form validation and submission
+        document.getElementById('signin-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const button = document.getElementById('signin-button');
+            const errorMessage = document.getElementById('error-message');
+            const successMessage = document.getElementById('success-message');
+            
+            // Clear previous messages
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+            
+            // Validate form
+            if (!email || !password) {
+                showError('Please fill in all fields');
+                return;
+            }
+            
+            if (!isValidEmail(email)) {
+                showError('Please enter a valid email address');
+                return;
+            }
+            
+            // Show loading state
+            button.disabled = true;
+            button.textContent = 'Signing In...';
+            
+            try {
+                // Simulate API call
+                const response = await signInUser(email, password);
+                
+                if (response.success) {
+                    showSuccess('Sign in successful! Redirecting...');
+                    
+                    // Store user session
+                    localStorage.setItem('user', JSON.stringify(response.user));
+                    localStorage.setItem('sessionToken', response.sessionToken);
+                    
+                    // Redirect to main app
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 1500);
+                } else {
+                    showError(response.message || 'Sign in failed. Please try again.');
+                }
+            } catch (error) {
+                showError('An error occurred. Please try again.');
+                console.error('Sign in error:', error);
+            } finally {
+                // Remove loading state
+                button.disabled = false;
+                button.textContent = 'Sign In';
+            }
+        });
+        
+        // Sign in function using DatabaseAPI
+        async function signInUser(email, password) {
+            try {
+                const response = await DatabaseAPI.signIn(email, password);
+                
+                if (response.success) {
+                    // Set session token
+                    DatabaseAPI.setSessionToken(response.sessionToken);
+                    
+                    return {
+                        success: true,
+                        user: response.user,
+                        sessionToken: response.sessionToken
+                    };
+                } else {
+                    return {
+                        success: false,
+                        message: response.message || 'Sign in failed'
+                    };
+                }
+            } catch (error) {
+                // Fallback to mock data for development
+                console.warn('API not available, using mock data:', error);
+                
+                // Simulate API delay
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                // Mock user data (replace with actual authentication)
+                const mockUsers = [
+                    { id: 1, email: 'demo@groceryapp.com', password: 'demo123', name: 'Demo User' },
+                    { id: 2, email: 'test@example.com', password: 'test123', name: 'Test User' },
+                    { id: 3, email: 'user@test.com', password: 'password', name: 'Test User' },
+                    { id: 4, email: 'admin@admin.com', password: 'admin', name: 'Admin User' }
+                ];
+                
+                console.log('Attempting sign in with:', { email, password: '***' });
+                console.log('Available users:', mockUsers.map(u => ({ email: u.email, name: u.name })));
+                
+                const user = mockUsers.find(u => u.email === email && u.password === password);
+                
+                if (user) {
+                    console.log('Sign in successful for:', user.name);
+                    return {
+                        success: true,
+                        user: {
+                            id: user.id,
+                            email: user.email,
+                            name: user.name,
+                            profileImage: null
+                        },
+                        sessionToken: 'mock-session-token-' + Date.now()
+                    };
+                } else {
+                    console.log('Sign in failed - no matching user found');
+                    return {
+                        success: false,
+                        message: 'Invalid email or password. Try: demo@groceryapp.com / demo123'
+                    };
+                }
+            }
+        }
+        
+        // Utility functions
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+        
+        function showError(message) {
+            const errorMessage = document.getElementById('error-message');
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+        }
+        
+        function showSuccess(message) {
+            const successMessage = document.getElementById('success-message');
+            successMessage.textContent = message;
+            successMessage.style.display = 'block';
+        }
+        
+        function showSignUp() {
+            alert('Sign up page would be implemented here');
+        }
+        
+        function fillDemoCredentials() {
+            document.getElementById('email').value = 'demo@groceryapp.com';
+            document.getElementById('password').value = 'demo123';
+        }
+        
+        // Check if user is already logged in
+        window.addEventListener('load', function() {
+            const user = localStorage.getItem('user');
+            if (user) {
+                // User is already logged in, redirect to main app
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+</body>
+</html>

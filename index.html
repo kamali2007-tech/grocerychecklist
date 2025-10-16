@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grocery App Preview</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #10B981;
+            --primary-green-light: #D1FAE5;
+            --text-dark: #1F2937;
+            --text-light: #6B7280;
+            --background-light: #F9FAFB;
+            --sidebar-width: 280px;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #e5e7eb;
+            margin: 0;
+            padding: 0;
+        }
+        
+        /* Mobile Frame - Default for small screens */
+        .mobile-frame {
+            width: 100%;
+            max-width: 410px;
+            height: 100vh;
+            margin: 0 auto;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            overflow: hidden;
+            background-color: var(--background-light);
+        }
+        .mobile-screen {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: 100%;
+            background-color: var(--background-light);
+        }
+        
+        /* Tablet Layout */
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .mobile-frame {
+                width: 100%;
+                max-width: 768px;
+                height: 100vh;
+                border: 8px solid #111827;
+                border-radius: 24px;
+                box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+                margin: 1rem auto;
+            }
+            .mobile-screen {
+                border-radius: 16px;
+            }
+            .page {
+                padding: 1rem 2rem 2rem;
+            }
+            .bottom-nav {
+                padding: 0.5rem 1rem;
+            }
+            .bottom-nav-item {
+                padding: 0.5rem;
+            }
+        }
+        
+        /* Desktop Layout */
+        @media (min-width: 1025px) {
+            body {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                min-height: 100vh;
+            }
+            .mobile-frame {
+                width: 100%;
+                max-width: 1200px;
+                height: 100vh;
+                border: none;
+                border-radius: 0;
+                box-shadow: 0 0 0 1px rgba(0,0,0,0.1);
+                margin: 0;
+                display: flex;
+                background: white;
+            }
+            .mobile-screen {
+                flex-direction: row;
+                border-radius: 0;
+            }
+            .sidebar {
+                width: var(--sidebar-width);
+                background: linear-gradient(180deg, #1f2937 0%, #374151 100%);
+                color: white;
+                display: flex;
+                flex-direction: column;
+                padding: 2rem 0;
+            }
+            .sidebar-header {
+                padding: 0 2rem 2rem;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+                margin-bottom: 2rem;
+            }
+            .sidebar-nav {
+                flex: 1;
+                padding: 0 1rem;
+            }
+            .sidebar-nav-item {
+                display: flex;
+                align-items: center;
+                padding: 1rem 1.5rem;
+                margin: 0.5rem 0;
+                border-radius: 12px;
+                color: rgba(255,255,255,0.8);
+                text-decoration: none;
+                transition: all 0.2s ease;
+                cursor: pointer;
+            }
+            .sidebar-nav-item:hover {
+                background: rgba(255,255,255,0.1);
+                color: white;
+            }
+            .sidebar-nav-item.active {
+                background: var(--primary-green);
+                color: white;
+            }
+            .sidebar-nav-item i {
+                margin-right: 1rem;
+                width: 20px;
+                height: 20px;
+            }
+            .main-content {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+            }
+            .app-content {
+                flex: 1;
+                overflow-y: auto;
+                padding: 2rem;
+            }
+            .page {
+                padding: 0;
+                max-width: 800px;
+                margin: 0 auto;
+            }
+            .bottom-nav {
+                display: none;
+            }
+            .status-bar {
+                display: none;
+            }
+        }
+        
+        /* Large Desktop Layout */
+        @media (min-width: 1440px) {
+            .mobile-frame {
+                max-width: 1400px;
+            }
+            .page {
+                max-width: 1000px;
+            }
+        }
+        
+        /* Mobile-specific optimizations */
+        @media (max-width: 767px) {
+            .page {
+                padding: 0.5rem 1rem 1rem;
+            }
+            .mobile-frame {
+                border: none;
+                border-radius: 0;
+                box-shadow: none;
+            }
+            .status-bar {
+                padding: 8px 16px;
+                font-size: 0.9rem;
+            }
+            .bottom-nav {
+                padding: 0.5rem 0;
+            }
+            .bottom-nav-item {
+                padding: 0.25rem;
+            }
+            .bottom-nav-item i {
+                width: 20px;
+                height: 20px;
+            }
+            .bottom-nav-item span {
+                font-size: 0.7rem;
+            }
+        }
+        
+        /* Touch-friendly interactions */
+        @media (hover: none) and (pointer: coarse) {
+            .bottom-nav-item, .sidebar-nav-item {
+                min-height: 44px;
+            }
+            button, .filter-btn {
+                min-height: 44px;
+            }
+        }
+        
+        /* High DPI displays */
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .status-bar {
+                font-weight: 500;
+            }
+        }
+        
+        /* Dark mode support */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --text-dark: #f9fafb;
+                --text-light: #d1d5db;
+                --background-light: #1f2937;
+            }
+            body {
+                background-color: #111827;
+            }
+            .mobile-frame {
+                background-color: var(--background-light);
+            }
+            .page {
+                background-color: var(--background-light);
+            }
+        }
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 16px;
+            background-color: var(--background-light);
+            color: var(--text-dark);
+            font-size: 0.8rem;
+            font-weight: 500;
+            flex-shrink: 0;
+        }
+        .app-content {
+            flex-grow: 1;
+            overflow-y: auto;
+            position: relative;
+        }
+        .page {
+            padding: 0.5rem 1.25rem 1.25rem;
+        }
+        .bottom-nav {
+             box-shadow: 0 -5px 15px -3px rgba(0,0,0,0.05);
+        }
+        .bottom-nav-item.active svg { color: var(--primary-green); }
+        .bottom-nav-item.active span { color: var(--primary-green); font-weight: 600; }
+        
+        .modal-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(0,0,0,0.3);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            visibility: hidden;
+            z-index: 50;
+        }
+        .modal-overlay.visible { opacity: 1; visibility: visible; }
+        .modal {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 350px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        .modal-overlay.visible .modal { transform: translateY(0); opacity: 1; }
+
+        @keyframes shimmer { 0% { background-position: -468px 0; } 100% { background-position: 468px 0; } }
+        .shimmer {
+            animation: shimmer 1.5s linear infinite;
+            background: linear-gradient(to right, #f6f7f8 4%, #edeef1 25%, #f6f7f8 36%);
+            background-size: 1000px 100%;
+        }
+
+        .bag-loader { width: 80px; height: 80px; margin: 1.5rem auto; position: relative; }
+        .bag-loader .bag { width: 100%; height: 100%; position: absolute; bottom: 0; left: 0; background-color: #d1d5db; border-radius: 10px 10px 20px 20px; }
+        .bag-loader .handle { width: 40px; height: 20px; border: 8px solid #d1d5db; border-bottom: none; border-radius: 20px 20px 0 0; position: absolute; top: -20px; left: 50%; transform: translateX(-50%); }
+        .bag-loader .item { width: 20px; height: 10px; background-color: #9ca3af; border-radius: 5px; position: absolute; top: 25px; opacity: 0; animation: drop 2s infinite; }
+        .bag-loader .item1 { left: 20px; animation-delay: 0s; }
+        .bag-loader .item2 { left: 45px; animation-delay: 0.5s; }
+        .bag-loader .item3 { left: 32px; animation-delay: 1s; }
+        @keyframes drop { 0% { opacity: 1; transform: translateY(-30px); } 20% { opacity: 1; transform: translateY(0); } 80% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(30px); } }
+        
+        #page-scan.page { padding: 0; }
+        #camera-flash { transition: opacity 0.2s ease-out; }
+        
+        @keyframes slideIn { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+        .list-item { animation: slideIn 0.3s ease forwards; }
+
+        .chart-bar { transition: height 0.5s ease-out, background-color 0.2s ease-in-out; cursor: pointer; }
+        .chart-bar.active { background-color: var(--primary-green); }
+        .filter-btn { transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out; }
+        .filter-btn.active { background-color: white; color: var(--text-dark); box-shadow: 0 1px 3px 0 rgba(0,0,0,0.1), 0 1px 2px 0 rgba(0,0,0,0.06); }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+
+    <div class="mobile-frame">
+        <div class="mobile-screen">
+            <!-- Desktop Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-header">
+                    <h1 class="text-2xl font-bold text-white mb-2">Grocery App</h1>
+                    <p class="text-sm text-gray-300">Smart Shopping Assistant</p>
+                </div>
+                <div class="sidebar-nav">
+                    <div class="sidebar-nav-item active" data-page="lists">
+                        <i data-lucide="shopping-cart"></i>
+                        <span>Shopping Lists</span>
+                    </div>
+                    <div class="sidebar-nav-item" data-page="stock">
+                        <i data-lucide="archive"></i>
+                        <span>Pantry Stock</span>
+                    </div>
+                    <div class="sidebar-nav-item" data-page="scan">
+                        <i data-lucide="camera"></i>
+                        <span>Photo Capture</span>
+                    </div>
+                    <div class="sidebar-nav-item" data-page="expenses">
+                        <i data-lucide="wallet"></i>
+                        <span>Expenses</span>
+                    </div>
+                    <div class="sidebar-nav-item" data-page="stores">
+                        <i data-lucide="store"></i>
+                        <span>Nearby Stores</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="main-content">
+                <!-- Simulated Android Status Bar (Mobile Only) -->
+                <div class="status-bar">
+                    <span id="status-bar-time">3:58 PM</span>
+                    <div class="flex items-center space-x-2">
+                        <i data-lucide="wifi"></i>
+                        <i data-lucide="signal"></i>
+                        <i data-lucide="battery-full"></i>
+                    </div>
+                </div>
+
+                <!-- Main App Content -->
+                <div class="app-content">
+                <!-- Page 1: Shopping List -->
+                <div id="page-lists" class="page">
+                    <div class="flex justify-between items-center mb-4">
+                        <h1 class="text-3xl font-bold text-gray-800">Shopping List</h1>
+                        <div class="flex items-center space-x-2">
+                             <button id="healthify-btn" class="bg-rose-50 text-rose-600 text-sm font-semibold px-3 py-2 rounded-xl flex items-center transform active:scale-95 transition-transform">
+                               <i data-lucide="sparkles" class="w-4 h-4 mr-2"></i> Healthify
+                            </button>
+                             <button id="smart-sort-btn" class="bg-indigo-50 text-indigo-600 text-sm font-semibold px-3 py-2 rounded-xl flex items-center transform active:scale-95 transition-transform">
+                               <i data-lucide="wand-2" class="w-4 h-4 mr-2"></i> Sort
+                            </button>
+                            <button id="suggest-recipe-btn" class="bg-emerald-50 text-emerald-600 text-sm font-semibold px-3 py-2 rounded-xl flex items-center transform active:scale-95 transition-transform">
+                               <i data-lucide="chef-hat" class="w-4 h-4 mr-2"></i> Recipe
+                            </button>
+                        </div>
+                    </div>
+                    <div class="relative mb-4">
+                        <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+                        <input type="search" id="shopping-list-search" placeholder="Search your list..." class="w-full pl-10 pr-4 py-2 bg-gray-100 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                    </div>
+                    <div id="shopping-list-items" class="space-y-3" aria-live="polite">
+                        <!-- Items dynamically generated -->
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h2 id="purchased-header" class="text-xl font-bold text-gray-600 mb-3 border-t pt-4">Purchased</h2>
+                        <div id="purchased-list-items" class="space-y-3 opacity-70" aria-live="polite">
+                            <!-- Purchased items dynamically generated -->
+                        </div>
+                    </div>
+
+                    <button id="add-item-btn" aria-label="Add new item" class="absolute bottom-6 right-6 bg-gradient-to-br from-emerald-500 to-green-500 text-white rounded-2xl p-4 shadow-lg shadow-emerald-200 transform active:scale-95 transition-transform focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2"><i data-lucide="plus" class="w-8 h-8"></i></button>
+                </div>
+                
+                <!-- Page 2: Stock Tracker -->
+                <div id="page-stock" class="page hidden">
+                     <div class="flex justify-between items-center mb-4">
+                        <h1 class="text-3xl font-bold text-gray-800">Pantry Stock</h1>
+                         <button id="restock-helper-btn" class="bg-indigo-50 text-indigo-600 text-sm font-semibold px-4 py-2 rounded-xl flex items-center transform active:scale-95 transition-transform">
+                            <i data-lucide="sparkles" class="w-4 h-4 mr-2"></i> Restock Helper
+                        </button>
+                    </div>
+                    <div class="relative mb-4">
+                        <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+                        <input type="search" id="stock-search" placeholder="Search your stock..." class="w-full pl-10 pr-4 py-2 bg-gray-100 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                    </div>
+                     <div id="stock-items" class="space-y-4">
+                        <!-- Stock items will be dynamically generated by JS -->
+                    </div>
+                </div>
+
+                <!-- Page 3: Photo Capture -->
+                <div id="page-scan" class="page hidden flex flex-col h-full bg-black">
+                    <div id="camera-view" class="flex-grow w-full flex items-center justify-center relative bg-gray-800 overflow-hidden">
+                        <p id="camera-placeholder" class="text-gray-400 text-lg">Camera View</p>
+                        <img id="captured-image" src="https://images.unsplash.com/photo-1583259174128-e4125695a396?q=80&w=410&h=600&fit=crop" class="absolute inset-0 w-full h-full object-cover hidden" alt="Captured groceries">
+                        <div id="camera-flash" class="absolute inset-0 bg-white opacity-0 pointer-events-none"></div>
+                        <div id="identifying-indicator" class="absolute inset-0 bg-black bg-opacity-50 flex-col items-center justify-center hidden">
+                           <div class="bag-loader !m-0"><div class="handle"></div><div class="bag"></div><div class="item item1"></div><div class="item item2"></div><div class="item item3"></div></div>
+                           <p class="text-white text-lg font-semibold animate-pulse mt-4">Identifying products...</p>
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0 bg-black/70 p-4 flex flex-col items-center backdrop-blur-sm">
+                        <p class="text-white text-sm mb-4">Capture a photo of your groceries</p>
+                        <button id="capture-btn" aria-label="Capture photo" class="w-20 h-20 bg-white rounded-full border-4 border-gray-400 flex items-center justify-center transform active:scale-95 transition-transform focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"></button>
+                    </div>
+                </div>
+
+                <!-- Page 4: Expense Tracker -->
+                <div id="page-expenses" class="page hidden">
+                    <div class="flex justify-between items-center mb-4">
+                        <h1 class="text-3xl font-bold text-gray-800">Expenses</h1>
+                         <button id="analyze-spending-btn" class="bg-indigo-50 text-indigo-600 text-sm font-semibold px-4 py-2 rounded-xl flex items-center transform active:scale-95 transition-transform">
+                           <i data-lucide="sparkles" class="w-4 h-4 mr-2"></i> Find Savings
+                        </button>
+                    </div>
+
+                    <div class="flex items-center justify-center space-x-2 bg-gray-100 p-1 rounded-xl mb-4 text-gray-500 font-semibold" id="expense-filter">
+                        <button data-filter="week" class="filter-btn active w-full py-2 text-sm rounded-lg">This Week</button>
+                        <button data-filter="month" class="filter-btn w-full py-2 text-sm rounded-lg">This Month</button>
+                        <button data-filter="all" class="filter-btn w-full py-2 text-sm rounded-lg">All Time</button>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-emerald-500 to-green-500 text-white p-5 rounded-2xl shadow-lg shadow-emerald-200 text-center mb-4">
+                        <p id="expense-total-label" class="opacity-80">This Week's Spending</p>
+                        <p id="expense-total-amount" class="text-5xl font-bold mt-1">₹0.00</p>
+                    </div>
+                    
+                    <h2 class="text-xl font-bold text-gray-800 mb-3">Spending Breakdown</h2>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 mb-4">
+                        <div id="expense-chart" class="h-40 flex items-end justify-between space-x-2 text-center">
+                           <!-- Chart bars generated by JS -->
+                        </div>
+                    </div>
+
+                    <h2 class="text-xl font-bold text-gray-800 mb-3">Transaction History</h2>
+                    <div id="transaction-list" class="space-y-3">
+                        <!-- Transactions generated by JS -->
+                    </div>
+                </div>
+
+                <!-- Page 5: Nearby Stores -->
+                <div id="page-stores" class="page hidden">
+                    <h1 class="text-3xl font-bold text-gray-800 mb-4">Nearby Stores</h1>
+                    <form id="specialty-store-form" class="relative mb-4">
+                        <i data-lucide="sparkles" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-indigo-500"></i>
+                        <input type="search" id="specialty-store-search" placeholder="Find specialty stores (e.g., organic)..." class="w-full pl-10 pr-4 py-2 bg-indigo-50 border border-indigo-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-400 placeholder-indigo-400 text-indigo-800">
+                    </form>
+                    <div class="flex items-center justify-center space-x-2 bg-gray-100 p-1 rounded-xl mb-4 text-gray-500 font-semibold" id="stores-filter">
+                        <button data-filter="all" class="filter-btn active w-full py-2 text-sm rounded-lg">All Stores</button>
+                        <button data-filter="delivery" class="filter-btn w-full py-2 text-sm rounded-lg">Delivery</button>
+                    </div>
+                    <div id="stores-list" class="space-y-3">
+                        <!-- Stores list is dynamically generated -->
+                    </div>
+                </div>
+                </div>
+
+                <!-- Bottom Navigation (Mobile/Tablet Only) -->
+                <div class="flex justify-around items-center p-2 border-t border-gray-100 bg-white flex-shrink-0 bottom-nav">
+                    <button data-page="lists" class="bottom-nav-item active flex flex-col items-center text-gray-500 w-1/5 py-1"><i data-lucide="shopping-cart" class="w-6 h-6 mb-1"></i><span class="text-xs font-medium">Lists</span></button>
+                    <button data-page="stock" class="bottom-nav-item flex flex-col items-center text-gray-500 w-1/5 py-1"><i data-lucide="archive" class="w-6 h-6 mb-1"></i><span class="text-xs font-medium">Stock</span></button>
+                    <button data-page="scan" class="bottom-nav-item flex flex-col items-center text-gray-500 w-1/5 py-1"><i data-lucide="camera" class="w-6 h-6 mb-1"></i><span class="text-xs font-medium">Capture</span></button>
+                    <button data-page="expenses" class="bottom-nav-item flex flex-col items-center text-gray-500 w-1/5 py-1"><i data-lucide="wallet" class="w-6 h-6 mb-1"></i><span class="text-xs font-medium">Expenses</span></button>
+                    <button data-page="stores" class="bottom-nav-item flex flex-col items-center text-gray-500 w-1/5 py-1"><i data-lucide="store" class="w-6 h-6 mb-1"></i><span class="text-xs font-medium">Stores</span></button>
+                </div>
+            </div>
+            
+            <!-- Modals -->
+            <div id="gemini-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title"></div>
+            <div id="add-item-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="add-item-modal-title"></div>
+            <div id="identification-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="id-modal-title"></div>
+
+        </div>
+    </div>
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="database-api.js"></script>
+    <script>
+    // --- App Namespace ---
+    const App = {
+        // --- State ---
+        state: {
+            currentPage: 'lists',
+            currentDate: new Date('2025-09-19T15:58:00'),
+            user: null,
+            isAuthenticated: false,
+            shoppingList: [
+                { id: 1, name: 'Eggs', quantity: '1 Dozen', purchased: false, category: 'Uncategorized' },
+                { id: 2, name: 'Apples', quantity: '5', purchased: false, category: 'Uncategorized' },
+                { id: 3, name: 'Chicken Breast', quantity: '2 lbs', purchased: false, category: 'Uncategorized' },
+                { id: 4, name: 'Yogurt', quantity: '500g', purchased: false, category: 'Uncategorized' },
+                { id: 5, name: 'Bananas', quantity: '1 bunch', purchased: false, category: 'Uncategorized' },
+                { id: 6, name: 'Pasta Sauce', quantity: '1 jar', purchased: false, category: 'Uncategorized' },
+                { id: 9, name: 'White Bread', quantity: '1 loaf', purchased: false, category: 'Uncategorized' },
+                { id: 10, name: 'Cola', quantity: '2L bottle', purchased: false, category: 'Uncategorized' },
+                { id: 7, name: 'Milk', quantity: '1 Gallon', purchased: true, category: 'Dairy' },
+                { id: 8, name: 'Bread', quantity: '2 Loaves', purchased: true, category: 'Pantry' },
+            ],
+            stock: [
+                { name: 'Flour', mfg: '2025-06-15', exp: '2026-06-15', category: 'Pantry Staples' },
+                { name: 'Sugar', mfg: '2025-08-01', exp: '2026-08-01', category: 'Pantry Staples' },
+                { name: 'Milk', mfg: '2025-09-15', exp: '2025-09-22', category: 'Dairy' },
+                { name: 'Coffee Beans', mfg: '2024-09-25', exp: '2025-09-25', category: 'Pantry Staples' },
+                { name: 'Olive Oil', mfg: '2024-03-01', exp: '2025-09-01', category: 'Pantry Staples' },
+                { name: 'Pasta', mfg: '2025-08-20', exp: '2026-08-20', category: 'Pantry Staples' },
+                { name: 'Canned Tomatoes', mfg: '2025-07-01', exp: '2027-07-01', category: 'Pantry Staples' },
+                { name: 'Yogurt', mfg: '2025-09-12', exp: '2025-09-24', category: 'Dairy' },
+                { name: 'Cheddar Cheese', mfg: '2025-08-15', exp: '2025-09-15', category: 'Dairy' },
+            ],
+            expenses: [
+                 { store: 'Walmart', date: '2025-09-08', amount: 6370.80 },
+                 { store: 'Corner Store', date: '2025-09-12', amount: 1064.40 },
+                 { store: 'City Market', date: '2025-09-15', amount: 3750.30 },
+                 { store: 'FreshMart', date: '2025-09-18', amount: 1870.50 },
+            ],
+            stores: [
+                { name: 'City Market', address: '123 Main St, Chennai', status: 'Open', distance: '0.8 km', delivery: true },
+                { name: 'FreshMart', address: '456 Oak Ave, Chennai', status: 'Open', distance: '1.2 km', delivery: false },
+                { name: 'Reliance Fresh', address: '789 Pine Ln, Chennai', status: 'Closed', distance: '2.5 km', delivery: true }
+            ],
+            identifiedItemsCache: [],
+        },
+
+        // --- DOM Elements ---
+        elements: {},
+        
+        // --- Templates ---
+        templates: {
+            shoppingListItem(item) {
+                const isChecked = item.purchased ? 'checked' : '';
+                const textClass = item.purchased ? 'text-gray-400 line-through' : 'text-gray-800';
+                const quantityClass = item.purchased ? 'text-gray-300 line-through' : 'text-gray-500';
+                return `
+                    <div class="list-item flex items-center bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                        <input type="checkbox" class="h-6 w-6 rounded-lg text-emerald-500" data-id="${item.id}" ${isChecked} aria-labelledby="item-label-${item.id}">
+                        <span id="item-label-${item.id}" class="ml-4 text-lg ${textClass} flex-grow" data-item="${item.name}">${item.name}</span>
+                        <span class="text-md font-medium ${quantityClass}">${item.quantity}</span>
+                        <button class="ml-4 text-gray-300 hover:text-red-500 transition-colors" aria-label="Delete ${item.name}" data-id="${item.id}"><i data-lucide="trash-2" class="w-5 h-5"></i></button>
+                    </div>`;
+            }
+        },
+
+        // --- Initialization ---
+        init() {
+            // Check authentication first
+            this.checkAuthentication();
+            
+            this.elements = {
+                pages: document.querySelectorAll('.page'), 
+                navItems: document.querySelectorAll('.bottom-nav-item'),
+                sidebarNavItems: document.querySelectorAll('.sidebar-nav-item'),
+                modals: { gemini: document.getElementById('gemini-modal'), addItem: document.getElementById('add-item-modal'), identification: document.getElementById('identification-modal'), },
+                shoppingListPage: { container: document.getElementById('page-lists'), list: document.getElementById('shopping-list-items'), purchasedList: document.getElementById('purchased-list-items'), purchasedHeader: document.getElementById('purchased-header'), search: document.getElementById('shopping-list-search'), },
+                stockPage: { list: document.getElementById('stock-items'), search: document.getElementById('stock-search'), },
+                capturePage: { flash: document.getElementById('camera-flash'), placeholder: document.getElementById('camera-placeholder'), image: document.getElementById('captured-image'), indicator: document.getElementById('identifying-indicator'), },
+                expensePage: { chart: document.getElementById('expense-chart'), totalLabel: document.getElementById('expense-total-label'), totalAmount: document.getElementById('expense-total-amount'), filter: document.getElementById('expense-filter'), transactionList: document.getElementById('transaction-list'), },
+                storesPage: { list: document.getElementById('stores-list'), filter: document.getElementById('stores-filter'), specialtyForm: document.getElementById('specialty-store-form') },
+                statusBarTime: document.getElementById('status-bar-time'),
+            };
+            this.detectDevice();
+            lucide.createIcons();
+            this.renderAll();
+            this.attachEventListeners();
+            this.updateTime();
+        },
+        
+        // --- Rendering ---
+        renderAll() {
+            this.renderShoppingList(); this.renderStockList();
+            this.renderExpenses(); this.renderStores(); this.renderModals();
+        },
+
+        renderShoppingList(filter = '') {
+            const listContainer = this.elements.shoppingListPage.list;
+            const purchasedContainer = this.elements.shoppingListPage.purchasedList;
+            listContainer.innerHTML = ''; purchasedContainer.innerHTML = '';
+            const lowerCaseFilter = filter.toLowerCase();
+
+            const purchasedItems = this.state.shoppingList.filter(i => i.purchased);
+            const activeItems = this.state.shoppingList.filter(i => !i.purchased);
+
+            const categorizedActive = activeItems.filter(i => i.name.toLowerCase().includes(lowerCaseFilter))
+                .reduce((acc, i) => {
+                    const cat = i.category || 'Uncategorized';
+                    if (!acc[cat]) acc[cat] = [];
+                    acc[cat].push(i);
+                    return acc;
+                }, {});
+
+            const sortedCategories = Object.keys(categorizedActive).sort((a, b) => a === 'Uncategorized' ? 1 : b === 'Uncategorized' ? -1 : a.localeCompare(b));
+
+            sortedCategories.forEach(category => {
+                if(sortedCategories.length > 1 || category !== 'Uncategorized') {
+                    listContainer.insertAdjacentHTML('beforeend', `<h2 class="text-lg font-bold text-gray-600 mt-4 mb-1">${category}</h2>`);
+                }
+                categorizedActive[category].forEach(item => {
+                    listContainer.insertAdjacentHTML('beforeend', this.templates.shoppingListItem(item));
+                });
+            });
+
+            purchasedItems.filter(i => i.name.toLowerCase().includes(lowerCaseFilter))
+                .forEach(item => purchasedContainer.insertAdjacentHTML('beforeend', this.templates.shoppingListItem(item)));
+
+            this.elements.shoppingListPage.purchasedHeader.classList.toggle('hidden', purchasedContainer.children.length === 0);
+            lucide.createIcons();
+        },
+        renderStockList(filter = '') {
+            const list = this.elements.stockPage.list;
+            list.innerHTML = '';
+            const lowerCaseFilter = filter.toLowerCase();
+
+            const categorized = this.state.stock.filter(item => item.name.toLowerCase().includes(lowerCaseFilter))
+                .reduce((acc, item) => {
+                    if (!acc[item.category]) acc[item.category] = [];
+                    acc[item.category].push(item);
+                    return acc;
+                }, {});
+
+            const sortedCategories = Object.keys(categorized).sort();
+            sortedCategories.forEach(category => {
+                list.insertAdjacentHTML('beforeend', `<h2 class="text-xl font-bold text-gray-600 mt-6 mb-2">${category}</h2>`);
+                categorized[category].forEach(item => {
+                    const { status, color, textColor } = this.utils.getFreshnessStatus(item.exp);
+                    const showAwareness = status !== 'Fresh';
+                    list.insertAdjacentHTML('beforeend', `
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <div class="flex items-center mb-2">
+                                        <span class="w-3 h-3 rounded-full ${color} mr-3"></span>
+                                        <span class="text-lg text-gray-800 font-semibold" data-item="${item.name}">${item.name}</span>
+                                    </div>
+                                    <p class="text-xs text-gray-500 ml-6">Mfg: ${this.utils.formatDate(item.mfg)} &nbsp;&bull;&nbsp; Exp: ${this.utils.formatDate(item.exp)}</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-semibold text-sm ${textColor}">${status}</p>
+                                    ${showAwareness ? `<button class="spoilage-btn mt-2 bg-indigo-50 text-indigo-600 text-xs font-semibold px-2 py-1 rounded-md flex items-center" data-item-name="${item.name}"><i data-lucide="sparkles" class="w-3 h-3 mr-1"></i>Awareness</button>` : ''}
+                                </div>
+                            </div>
+                        </div>`);
+                });
+            });
+            lucide.createIcons();
+        },
+        
+        renderExpenses(filter = 'week', chartFilter = null) {
+            const { totalLabel, totalAmount, chart, transactionList } = this.elements.expensePage;
+            const now = this.state.currentDate;
+            let transactionsToShow = [];
+            let chartData = [];
+            let total = 0;
+
+            if (filter === 'week') {
+                totalLabel.textContent = "This Week's Spending";
+                const startOfWeek = new Date(now);
+                startOfWeek.setHours(0,0,0,0);
+                startOfWeek.setDate(now.getDate() - now.getDay());
+                transactionsToShow = this.state.expenses.filter(e => new Date(e.date) >= startOfWeek);
+                const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+                chartData = days.map((day, i) => {
+                    const amount = transactionsToShow
+                        .filter(e => new Date(e.date).getDay() === i)
+                        .reduce((sum, e) => sum + e.amount, 0);
+                    return { label: day, amount };
+                });
+            } else if (filter === 'month') {
+                totalLabel.textContent = "This Month's Spending";
+                transactionsToShow = this.state.expenses.filter(e => new Date(e.date).getMonth() === now.getMonth() && new Date(e.date).getFullYear() === now.getFullYear());
+                const weeks = [1, 2, 3, 4];
+                chartData = weeks.map(week => {
+                     const amount = transactionsToShow
+                        .filter(e => Math.ceil(new Date(e.date).getDate() / 7) === week)
+                        .reduce((sum, e) => sum + e.amount, 0);
+                     return { label: `W${week}`, amount };
+                });
+            } else { // 'all'
+                totalLabel.textContent = "All Time Spending";
+                transactionsToShow = this.state.expenses;
+                const months = [...new Set(this.state.expenses.map(e => new Date(e.date).toLocaleString('default', { month: 'short', year: '2-digit' })))]
+                               .sort((a,b) => new Date(`1 ${a}`) - new Date(`1 ${b}`));
+                chartData = months.map(month => {
+                    const amount = this.state.expenses
+                        .filter(e => new Date(e.date).toLocaleString('default', { month: 'short', year: '2-digit' }) === month)
+                        .reduce((sum, e) => sum + e.amount, 0);
+                    return { label: month, amount };
+                });
+            }
+
+            if(chartFilter) {
+                if(filter === 'month') { 
+                    const weekNum = parseInt(chartFilter.replace('W', ''));
+                    transactionsToShow = transactionsToShow.filter(e => Math.ceil(new Date(e.date).getDate() / 7) === weekNum);
+                } else if(filter === 'week') { 
+                    const dayNum = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(chartFilter);
+                    transactionsToShow = transactionsToShow.filter(e => new Date(e.date).getDay() === dayNum);
+                }
+            }
+
+            total = transactionsToShow.reduce((sum, e) => sum + e.amount, 0);
+            totalAmount.textContent = `₹${total.toFixed(2)}`;
+            
+            chart.innerHTML = '';
+            const maxAmount = Math.max(...chartData.map(d => d.amount), 1);
+            chartData.forEach(data => {
+                const barHeight = (data.amount / maxAmount) * 100;
+                const isActive = data.label === chartFilter ? 'active' : '';
+                chart.insertAdjacentHTML('beforeend', `
+                    <div class="flex-1 flex flex-col items-center justify-end" data-chart-label="${data.label}">
+                        <div class="chart-bar w-3/4 bg-emerald-300 rounded-t-lg ${isActive}" style="height: ${barHeight}%" title="₹${data.amount.toFixed(2)}"></div>
+                        <span class="text-xs font-medium text-gray-500 mt-2">${data.label}</span>
+                    </div>
+                `);
+            });
+
+            transactionList.innerHTML = '';
+            if (transactionsToShow.length === 0) {
+                transactionList.innerHTML = `<p class="text-center text-gray-500">No transactions for this period.</p>`;
+            } else {
+                transactionsToShow.sort((a,b) => new Date(b.date) - new Date(a.date)).forEach(t => {
+                    transactionList.insertAdjacentHTML('beforeend', `
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex justify-between items-center">
+                            <div>
+                                <p class="font-semibold text-gray-800 text-lg">${t.store}</p>
+                                <p class="text-sm text-gray-500">${this.utils.formatDate(t.date)}</p>
+                            </div>
+                            <span class="font-bold text-xl text-gray-800">₹${t.amount.toFixed(2)}</span>
+                        </div>
+                    `);
+                });
+            }
+        },
+
+        renderStores(filter = 'all', specialtyStores = null) {
+            const list = this.elements.storesPage.list;
+            list.innerHTML = '';
+            const storesToRender = specialtyStores || this.state.stores;
+
+            const filteredStores = storesToRender.filter(store => {
+                return filter === 'all' || (filter === 'delivery' && store.delivery);
+            });
+            
+            if (filteredStores.length === 0) {
+                list.innerHTML = `<p class="text-center text-gray-500 mt-4">No stores found.</p>`;
+                return;
+            }
+
+            filteredStores.forEach(store => {
+                const statusColor = store.status === 'Open' ? 'text-emerald-600' : 'text-red-600';
+                const deliveryHTML = store.delivery 
+                    ? `<div class="flex items-center mt-2 text-xs font-medium text-emerald-600">
+                         <i data-lucide="truck" class="w-4 h-4 mr-1"></i> Home Delivery Available
+                       </div>` 
+                    : '';
+
+                list.insertAdjacentHTML('beforeend', `
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="font-semibold text-gray-800 text-lg">${store.name}</p>
+                                <p class="text-sm text-gray-500">${store.address} - <span class="${statusColor} font-semibold">${store.status}</span></p>
+                                <p class="text-xs text-gray-400 font-medium mt-1">${store.distance} away</p>
+                            </div>
+                            <button aria-label="Get directions to ${store.name}" class="bg-emerald-50 text-emerald-600 p-3 rounded-xl flex-shrink-0" ${store.status === 'Closed' ? 'disabled' : ''}>
+                                <i data-lucide="corner-up-right"></i>
+                            </button>
+                        </div>
+                        ${deliveryHTML}
+                    </div>
+                `);
+            });
+            lucide.createIcons();
+        },
+
+        renderModals() {
+            const skeleton = {
+                recipe: `<div class="bag-loader"><div class="handle"></div><div class="bag"></div><div class="item item1"></div><div class="item item2"></div><div class="item item3"></div></div><div class="space-y-3 mt-4"><div class="h-4 bg-gray-200 rounded w-3/4 shimmer"></div><div class="h-3 bg-gray-200 rounded w-full shimmer"></div><div class="h-3 bg-gray-200 rounded w-5/6 shimmer"></div></div>`,
+                analysis: `<div class="bag-loader"><div class="handle"></div><div class="bag"></div><div class="item item1"></div><div class="item item2"></div><div class="item item3"></div></div><div class="space-y-3 mt-4"><div class="h-4 bg-gray-200 rounded w-1/2 shimmer"></div><div class="h-3 bg-gray-200 rounded w-full shimmer"></div><div class="h-3 bg-gray-200 rounded w-4/6 shimmer"></div></div>`
+            };
+            this.elements.modals.gemini.innerHTML = `
+                <div class="modal">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 id="modal-title" class="text-xl font-bold text-gray-800"></h2>
+                        <button id="close-modal-btn" aria-label="Close" class="text-gray-400 hover:text-gray-800 text-3xl leading-none">&times;</button>
+                    </div>
+                    <div id="modal-content" class="text-gray-600 min-h-[150px]">${skeleton.recipe}</div>
+                </div>`;
+            this.elements.modals.addItem.innerHTML = `
+                <div class="modal">
+                    <div class="flex justify-between items-center mb-5">
+                        <h2 id="add-item-modal-title" class="text-xl font-bold text-gray-800">Add New Item</h2>
+                        <button id="close-add-modal-btn" aria-label="Close" class="text-gray-400 hover:text-gray-800 text-3xl leading-none">&times;</button>
+                    </div>
+                    <form id="add-item-form">
+                        <div class="space-y-4">
+                            <div><label for="item-name" class="text-sm font-medium text-gray-700">Item Name</label><input type="text" id="item-name" name="itemName" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-emerald-500 focus:border-emerald-500"></div>
+                            <div><label for="item-quantity" class="text-sm font-medium text-gray-700">Quantity</label><input type="text" id="item-quantity" name="itemQuantity" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-emerald-500 focus:border-emerald-500"></div>
+                            <button type="submit" class="w-full bg-gradient-to-br from-emerald-500 to-green-500 text-white font-bold py-3 px-4 rounded-lg shadow-md hover:shadow-lg transition-shadow">Add Item</button>
+                        </div>
+                    </form>
+                </div>`;
+            this.elements.modals.identification.innerHTML = `
+                <div class="modal">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 id="id-modal-title" class="text-xl font-bold text-gray-800">Products Identified</h2>
+                        <button id="close-id-modal-btn" aria-label="Close" class="text-gray-400 hover:text-gray-800 text-3xl leading-none">&times;</button>
+                    </div>
+                    <div id="identification-content" class="text-gray-600 min-h-[80px]"></div>
+                    <button id="add-to-stock-btn" class="mt-4 w-full bg-gradient-to-br from-emerald-500 to-green-500 text-white font-bold py-3 px-4 rounded-lg shadow-md hover:shadow-lg transition-shadow">Add to Stock</button>
+                </div>`;
+        },
+        
+        // --- Authentication ---
+        checkAuthentication() {
+            const user = localStorage.getItem('user');
+            const sessionToken = localStorage.getItem('sessionToken');
+            
+            if (user && sessionToken) {
+                try {
+                    this.state.user = JSON.parse(user);
+                    this.state.isAuthenticated = true;
+                    this.updateUserInterface();
+                } catch (error) {
+                    console.error('Error parsing user data:', error);
+                    this.logout();
+                }
+            } else {
+                // Redirect to sign in page
+                window.location.href = 'signin.html';
+            }
+        },
+        
+        logout() {
+            localStorage.removeItem('user');
+            localStorage.removeItem('sessionToken');
+            this.state.user = null;
+            this.state.isAuthenticated = false;
+            window.location.href = 'signin.html';
+        },
+        
+        updateUserInterface() {
+            if (this.state.user) {
+                // Update sidebar header with user info
+                const sidebarHeader = document.querySelector('.sidebar-header h1');
+                if (sidebarHeader) {
+                    sidebarHeader.textContent = `Welcome, ${this.state.user.name}`;
+                }
+                
+                // Add user profile section to sidebar
+                const sidebarNav = document.querySelector('.sidebar-nav');
+                if (sidebarNav && !document.querySelector('.user-profile-section')) {
+                    const userProfileSection = document.createElement('div');
+                    userProfileSection.className = 'user-profile-section mt-auto p-4 border-t border-gray-600';
+                    userProfileSection.innerHTML = `
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 bg-emerald-500 rounded-full flex items-center justify-center text-white font-semibold">
+                                ${this.state.user.name.charAt(0).toUpperCase()}
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-sm font-medium text-white">${this.state.user.name}</p>
+                                <p class="text-xs text-gray-300">${this.state.user.email}</p>
+                            </div>
+                        </div>
+                        <button onclick="App.logout()" class="w-full text-left text-sm text-gray-300 hover:text-white transition-colors">
+                            <i data-lucide="log-out" class="w-4 h-4 inline mr-2"></i>Sign Out
+                        </button>
+                    `;
+                    sidebarNav.appendChild(userProfileSection);
+                    lucide.createIcons();
+                }
+            }
+        },
+
+        // --- Device Detection ---
+        detectDevice() {
+            const width = window.innerWidth;
+            const isMobile = width < 768;
+            const isTablet = width >= 768 && width < 1025;
+            const isDesktop = width >= 1025;
+            
+            document.body.classList.toggle('mobile-device', isMobile);
+            document.body.classList.toggle('tablet-device', isTablet);
+            document.body.classList.toggle('desktop-device', isDesktop);
+            
+            // Store device type for later use
+            this.deviceType = isMobile ? 'mobile' : isTablet ? 'tablet' : 'desktop';
+        },
+
+        // --- Event Listeners ---
+        attachEventListeners() {
+            // Bottom navigation (mobile/tablet)
+            this.elements.navItems.forEach(item => item.addEventListener('click', () => this.navigateTo(item.dataset.page)));
+            
+            // Sidebar navigation (desktop)
+            this.elements.sidebarNavItems.forEach(item => item.addEventListener('click', () => this.navigateTo(item.dataset.page)));
+            
+            // Window resize handler
+            window.addEventListener('resize', () => {
+                this.detectDevice();
+                this.updateNavigation();
+            });
+            
+            this.elements.modals.gemini.addEventListener('click', (e) => {
+                 if (e.target.closest('#close-modal-btn')) this.hideModal('gemini');
+                 this.handleAddSuggestion(e);
+            });
+            this.elements.modals.addItem.addEventListener('click', (e) => {
+                if (e.target.closest('#close-add-modal-btn')) this.hideModal('addItem');
+            });
+             this.elements.modals.addItem.querySelector('#add-item-form').addEventListener('submit', this.handleAddItem);
+            this.elements.modals.identification.addEventListener('click', (e) => {
+                 if (e.target.closest('#close-id-modal-btn')) this.hideModal('identification');
+                 if (e.target.closest('#add-to-stock-btn')) this.handleAddToStock();
+            });
+            Object.values(this.elements.modals).forEach(modal => modal.addEventListener('click', (e) => { if (e.target === modal) e.target.classList.remove('visible'); }));
+            
+            document.getElementById('add-item-btn').addEventListener('click', () => this.showModal('addItem'));
+            this.elements.shoppingListPage.container.addEventListener('click', this.handleListInteraction);
+            document.getElementById('suggest-recipe-btn').addEventListener('click', this.handleSuggestRecipe);
+            document.getElementById('smart-sort-btn').addEventListener('click', this.handleSmartSort);
+            document.getElementById('healthify-btn').addEventListener('click', this.handleHealthify);
+            this.elements.shoppingListPage.search.addEventListener('input', (e) => this.renderShoppingList(e.target.value));
+            document.getElementById('restock-helper-btn').addEventListener('click', this.handleRestockHelper);
+            this.elements.stockPage.list.addEventListener('click', this.handleSpoilageAwareness);
+            this.elements.stockPage.search.addEventListener('input', (e) => this.renderStockList(e.target.value));
+            document.getElementById('capture-btn').addEventListener('click', this.handleCapture);
+            this.elements.expensePage.filter.addEventListener('click', this.handleExpenseFilter);
+            this.elements.expensePage.chart.addEventListener('click', this.handleChartClick);
+            document.getElementById('analyze-spending-btn').addEventListener('click', this.handleAnalyzeSpending);
+            this.elements.storesPage.filter.addEventListener('click', this.handleStoreFilter);
+            this.elements.storesPage.specialtyForm.addEventListener('submit', this.handleSpecialtySearch);
+        },
+
+        // --- Event Handlers ---
+        handleExpenseFilter(e) {
+            const target = e.target.closest('.filter-btn');
+            if (!target) return;
+            this.elements.expensePage.filter.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            target.classList.add('active');
+            this.renderExpenses(target.dataset.filter);
+        },
+        handleChartClick(e) {
+            const chartBar = e.target.closest('.chart-bar');
+            if(!chartBar) return;
+
+            const label = chartBar.parentElement.dataset.chartLabel;
+            const currentFilter = this.elements.expensePage.filter.querySelector('.active').dataset.filter;
+
+            if (chartBar.classList.contains('active')) {
+                this.renderExpenses(currentFilter); // Deselect
+            } else {
+                this.renderExpenses(currentFilter, label);
+            }
+        },
+        handleStoreFilter(e) {
+            const target = e.target.closest('.filter-btn');
+            if (!target) return;
+            
+            this.elements.storesPage.filter.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            target.classList.add('active');
+            
+            this.renderStores(target.dataset.filter);
+        },
+        async handleSpecialtySearch(e) {
+            e.preventDefault();
+            const query = e.target.querySelector('input').value;
+            if (!query) {
+                this.renderStores(); // Reset if search is cleared
+                return;
+            }
+            this.elements.storesPage.list.innerHTML = `<div class="text-center py-4"><div class="bag-loader !w-16 !h-16">...</div></div>`;
+            const results = await this.api.callGeminiAPI(`find stores for ${query}`);
+            this.renderStores('all', results);
+        },
+        handleAddItem(e) {
+            e.preventDefault();
+            const form = e.target;
+            const name = form.itemName.value.trim();
+            const quantity = form.itemQuantity.value.trim();
+            if (!name) return;
+            
+            this.state.shoppingList.push({ id: Date.now(), name, quantity, purchased: false, category: 'Uncategorized' });
+            this.renderShoppingList();
+            form.reset();
+            this.hideModal('addItem');
+        },
+        handleListInteraction(e) {
+            const checkbox = e.target.closest('input[type="checkbox"]');
+            const deleteBtn = e.target.closest('button[aria-label^="Delete"]');
+            
+            if (checkbox) {
+                const itemId = Number(checkbox.dataset.id);
+                const item = this.state.shoppingList.find(i => i.id === itemId);
+                if (item) {
+                    item.purchased = checkbox.checked;
+                    this.renderShoppingList(this.elements.shoppingListPage.search.value);
+                }
+            } else if (deleteBtn) {
+                const itemId = Number(deleteBtn.dataset.id);
+                this.state.shoppingList = this.state.shoppingList.filter(i => i.id !== itemId);
+                this.renderShoppingList(this.elements.shoppingListPage.search.value);
+            }
+        },
+        async handleSuggestRecipe() {
+            this.showGeminiModal('✨ Recipe Suggestion', 'recipe');
+            const items = this.state.shoppingList.filter(i => !i.purchased).map(i => i.name);
+            const response = await this.api.callGeminiAPI(`recipe for ${items.join(', ')}`);
+            this.elements.modals.gemini.querySelector('#modal-content').innerHTML = response;
+            lucide.createIcons();
+        },
+        async handleSmartSort() {
+            this.showGeminiModal('✨ Smart Sorting', 'analysis');
+            const itemsToSort = this.state.shoppingList.filter(i => !i.purchased).map(i => i.name);
+            const response = await this.api.callGeminiAPI(`sort list: ${itemsToSort.join(', ')}`);
+            try {
+                const categories = JSON.parse(response);
+                this.state.shoppingList.forEach(item => {
+                    if (item.purchased) return;
+                    for (const category in categories) {
+                        if (categories[category].includes(item.name)) {
+                            item.category = category;
+                        }
+                    }
+                });
+                this.renderShoppingList();
+            } catch (e) { console.error("Failed to parse sort response:", e); }
+            this.hideModal('gemini');
+        },
+        async handleHealthify() {
+            this.showGeminiModal('✨ Health Analysis', 'analysis');
+            const items = this.state.shoppingList.filter(i => !i.purchased).map(i => i.name);
+            if (items.length === 0) {
+                 this.elements.modals.gemini.querySelector('#modal-content').innerHTML = `<p class="text-center text-gray-500">Add items to your list for an analysis!</p>`;
+                return;
+            }
+            const response = await this.api.callGeminiAPI(`healthify list: ${items.join(', ')}`);
+            this.elements.modals.gemini.querySelector('#modal-content').innerHTML = response;
+        },
+        handleAddSuggestion(e) {
+            const target = e.target.closest('.add-suggestion-btn');
+            if (target && !target.disabled) {
+                this.state.shoppingList.push({ id: Date.now(), name: target.dataset.itemName, quantity: target.dataset.itemQuantity, purchased: false, category: 'Uncategorized' });
+                this.renderShoppingList();
+                target.textContent = 'Added ✔';
+                target.disabled = true;
+                target.classList.replace('bg-emerald-500', 'bg-gray-400');
+                target.classList.replace('bg-indigo-500', 'bg-gray-400');
+            }
+        },
+        async handleRestockHelper() {
+            this.showGeminiModal('✨ Restock Helper', 'recipe');
+            const stockItems = this.state.stock.map(i => i.name);
+            const response = await this.api.callGeminiAPI(`restock suggestions for ${stockItems.join(', ')}`);
+            this.elements.modals.gemini.querySelector('#modal-content').innerHTML = response;
+            lucide.createIcons();
+        },
+        async handleSpoilageAwareness(e) {
+            const target = e.target.closest('.spoilage-btn');
+            if (target) {
+                this.showGeminiModal('✨ Spoilage Awareness', 'analysis');
+                const response = await this.api.callGeminiAPI(`spoilage for ${target.dataset.itemName}`);
+                this.elements.modals.gemini.querySelector('#modal-content').innerHTML = response;
+            }
+        },
+        async handleAnalyzeSpending() { 
+            const currentFilter = this.elements.expensePage.filter.querySelector('.active').dataset.filter;
+            this.showGeminiModal(`✨ Savings Finder (${currentFilter})`, 'analysis');
+            const response = await this.api.callGeminiAPI(`analyze spending for ${currentFilter}`);
+            this.elements.modals.gemini.querySelector('#modal-content').innerHTML = response;
+        },
+        async handleCapture() {
+            this.elements.capturePage.flash.style.opacity = '0.8';
+            setTimeout(() => { this.elements.capturePage.flash.style.opacity = '0'; }, 200);
+            this.elements.capturePage.placeholder.classList.add('hidden');
+            this.elements.capturePage.image.classList.remove('hidden');
+            this.elements.capturePage.indicator.classList.remove('hidden', 'flex-col');
+            this.elements.capturePage.indicator.classList.add('flex', 'flex-col');
+            const response = await this.api.callGeminiAPI("identify");
+            this.elements.capturePage.indicator.classList.add('hidden');
+            if (response.success && response.items.length > 0) {
+                this.state.identifiedItemsCache = response.items;
+                const content = `<p class="mb-2">Found:</p><ul class="list-disc list-inside space-y-1 font-semibold text-gray-800">${response.items.map(item => `<li>${item.name}</li>`).join('')}</ul>`;
+                this.elements.modals.identification.querySelector('#identification-content').innerHTML = content;
+                this.showModal('identification');
+            }
+        },
+        handleAddToStock() {
+            this.state.identifiedItemsCache.forEach(item => {
+                let expDate = new Date(this.state.currentDate);
+                if (item.name.toLowerCase().includes('eggs')) expDate.setDate(this.state.currentDate.getDate() + 21);
+                else if (item.name.toLowerCase().includes('juice')) expDate.setMonth(this.state.currentDate.getMonth() + 2);
+                else expDate.setMonth(this.state.currentDate.getMonth() + 6);
+
+                this.state.stock.push({
+                    name: item.name,
+                    mfg: this.state.currentDate.toISOString().split('T')[0],
+                    exp: expDate.toISOString().split('T')[0],
+                    category: item.name.toLowerCase().includes('juice') ? 'Dairy' : 'Pantry Staples'
+                });
+            });
+            this.renderStockList();
+            this.hideModal('identification');
+            this.elements.capturePage.image.classList.add('hidden');
+            this.elements.capturePage.placeholder.classList.remove('hidden');
+            this.navigateTo('stock');
+        },
+        
+        // --- Navigation & Modals ---
+        navigateTo(pageName) {
+            // Update bottom navigation (mobile/tablet)
+            this.elements.navItems.forEach(nav => nav.classList.toggle('active', nav.dataset.page === pageName));
+            
+            // Update sidebar navigation (desktop)
+            this.elements.sidebarNavItems.forEach(nav => nav.classList.toggle('active', nav.dataset.page === pageName));
+            
+            // Show/hide pages
+            this.elements.pages.forEach(page => page.classList.toggle('hidden', page.id !== `page-${pageName}`));
+            this.state.currentPage = pageName;
+        },
+        
+        updateNavigation() {
+            // Update navigation based on current device type
+            if (this.deviceType === 'desktop') {
+                // Ensure sidebar navigation is active
+                this.elements.sidebarNavItems.forEach(nav => {
+                    nav.classList.toggle('active', nav.dataset.page === this.state.currentPage);
+                });
+            } else {
+                // Ensure bottom navigation is active
+                this.elements.navItems.forEach(nav => {
+                    nav.classList.toggle('active', nav.dataset.page === this.state.currentPage);
+                });
+            }
+        },
+        showModal(modalName) { this.elements.modals[modalName].classList.add('visible'); },
+        hideModal(modalName) { this.elements.modals[modalName].classList.remove('visible'); },
+        showGeminiModal(title, skeletonType) {
+            const modal = this.elements.modals.gemini;
+            modal.querySelector('#modal-title').textContent = title;
+            const skeletonHTML = {
+                recipe: `<div class="bag-loader"><div class="handle"></div><div class="bag"></div><div class="item item1"></div><div class="item item2"></div><div class="item item3"></div></div><div class="space-y-3 mt-4"><div class="h-4 bg-gray-200 rounded w-3/4 shimmer"></div><div class="h-3 bg-gray-200 rounded w-full shimmer"></div><div class="h-3 bg-gray-200 rounded w-5/6 shimmer"></div></div>`,
+                analysis: `<div class="bag-loader"><div class="handle"></div><div class="bag"></div><div class="item item1"></div><div class="item item2"></div><div class="item item3"></div></div><div class="space-y-3 mt-4"><div class="h-4 bg-gray-200 rounded w-1/2 shimmer"></div><div class="h-3 bg-gray-200 rounded w-full shimmer"></div><div class="h-3 bg-gray-200 rounded w-4/6 shimmer"></div></div>`
+            };
+            modal.querySelector('#modal-content').innerHTML = skeletonHTML[skeletonType];
+            this.showModal('gemini');
+        },
+
+        // --- Utilities ---
+        utils: {
+            getFreshnessStatus(expDateStr) {
+                const expiryDate = new Date(expDateStr);
+                const daysUntilExpiry = (expiryDate - App.state.currentDate) / (1000 * 60 * 60 * 24);
+                if (daysUntilExpiry < 0) return { status: 'Expired', color: 'bg-red-500', textColor: 'text-red-500' };
+                if (daysUntilExpiry <= 7) return { status: 'Expires Soon', color: 'bg-orange-500', textColor: 'text-orange-500' };
+                return { status: 'Fresh', color: 'bg-green-500', textColor: 'text-green-600' };
+            },
+            formatDate(dateStr) {
+                return new Date(dateStr).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+            }
+        },
+        
+        // --- API Mock ---
+        api: {
+            async callGeminiAPI(prompt) {
+                return new Promise(resolve => setTimeout(() => {
+                    if (prompt.startsWith("recipe")) {
+                         resolve(`<h3 class="font-bold text-lg mb-2 text-gray-900">Recipe Suggestion</h3><p class="mb-3 text-sm">Based on your shopping list, here's a delicious recipe you can make:</p><div class="space-y-2"><div class="bg-emerald-50 p-3 rounded-lg"><p class="text-sm font-semibold">Chicken & Apple Salad</p><p class="text-xs text-gray-600">Combine chicken breast with fresh apples, yogurt dressing, and serve with bread.</p></div></div>`);
+                    } 
+                    else if (prompt.startsWith("sort list")) {
+                        resolve(JSON.stringify({ "Produce": ["Apples", "Bananas"], "Dairy & Eggs": ["Eggs", "Yogurt"], "Meat": ["Chicken Breast"], "Pantry": ["Pasta Sauce", "White Bread"], "Beverages": ["Cola"] }));
+                    }
+                    else if (prompt.startsWith("restock suggestions")) {
+                        resolve(`<h3 class="font-bold text-lg mb-2 text-gray-900">Restock Suggestions</h3><p class="mb-3 text-sm">Based on your current stock, consider restocking these items:</p><div class="space-y-2"><div class="bg-orange-50 p-2 rounded-lg"><p class="text-sm">Your <strong>Milk</strong> expires soon (Sep 22). Consider buying fresh milk.</p></div><div class="bg-orange-50 p-2 rounded-lg"><p class="text-sm">Your <strong>Cheddar Cheese</strong> has expired. Time to restock!</p></div></div>`);
+                    }
+                     else if (prompt.startsWith("estimate cost")) {
+                        resolve(`<div class="text-center"><p class="text-lg text-gray-600">Estimated Total Cost</p><p class="text-4xl font-bold text-gray-800 my-2">₹1,150 - ₹1,300</p><p class="text-xs text-gray-400">Based on current average prices in Chennai. Actual cost may vary.</p></div>`);
+                    }
+                    else if (prompt.startsWith("find stores for")) {
+                        resolve([
+                            { name: 'Dhanyam Organic', address: 'T. Nagar, Chennai', status: 'Open', distance: '3.1 km', delivery: true },
+                            { name: 'Organic Tapovana', address: 'Adyar, Chennai', status: 'Open', distance: '5.2 km', delivery: true },
+                            { name: "Vaer Organic Store", address: 'Anna Nagar, Chennai', status: 'Closed', distance: '6.8 km', delivery: false }
+                        ]);
+                    }
+                    else if (prompt.startsWith("healthify")) {
+                        resolve(`<h3 class="font-bold text-lg mb-2 text-gray-900">Health Analysis</h3><p class="mb-3 text-sm">Your list contains a good balance of protein and produce. However, it could be improved by swapping some processed items for healthier alternatives.</p><div class="space-y-2"><div class="bg-rose-50 p-2 rounded-lg"><p class="text-sm">Instead of <strong>White Bread</strong>, try <strong>Whole Wheat or Multigrain Bread</strong> for more fiber.</p></div><div class="bg-rose-50 p-2 rounded-lg"><p class="text-sm">Instead of <strong>Cola</strong>, consider <strong>Coconut Water or Fresh Lime Soda</strong> to reduce sugar intake.</p></div></div>`);
+                    }
+                     else if (prompt.startsWith("analyze spending")) {
+                        resolve(`<h3 class="font-bold text-lg mb-2 text-gray-900">Savings Finder</h3><p class="mb-3 text-sm">Here are some ways you could save based on your recent activity:</p><ul class="list-disc list-inside space-y-2 text-sm"><li><strong>Bulk Buying:</strong> Your highest spend (₹6370.80) was at Walmart. For staples like flour and sugar, buying larger quantities there can be more cost-effective than smaller purchases at corner stores.</li><li><strong>Store Choice:</strong> City Market is great for fresh items, but staples might be cheaper at Reliance Fresh. Consider splitting your shopping trips.</li></ul>`);
+                    }
+                    else if (prompt.includes("identify")) { resolve({ success: true, items: [ { name: 'Dozen Eggs' }, { name: 'Orange Juice' } ] }); }
+                    else { resolve('Response for: ' + prompt); }
+                }, 1500));
+            }
+        },
+
+        updateTime() {
+            this.state.currentDate = new Date();
+            this.elements.statusBarTime.textContent = this.state.currentDate.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+            setTimeout(this.updateTime, 60000);
+        }
+    };
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        // Bind all methods to the App object itself, ensuring this is correct.
+        for (const key in App) {
+            if (typeof App[key] === 'function') {
+                App[key] = App[key].bind(App);
+            }
+        }
+        App.init();
+    });
+    </script>
+</body>
+</html>
